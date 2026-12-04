@@ -6,7 +6,7 @@
 @keyframes ticker-loop { to { transform: translateX(-50%); } }
 .header { position: relative; z-index: 5; }
 .logo-mark { display: inline-block; transition: transform .65s var(--ease-aram); }
-.logo:hover .logo-mark { transform: rotate(45deg); }
+.logo:hover .logo-mark { transform: rotate(-8deg); }
 .header nav a { position: relative; padding: 8px 0; }
 .header nav a::after { content: ''; position: absolute; bottom: 0; left: 0; width: 100%; height: 1px; background: #bd6b5a; transform: scaleX(0); transform-origin: left; transition: transform .35s var(--ease-aram); }
 .header nav a:hover::after, .header nav a:focus-visible::after { transform: scaleX(1); }
@@ -48,7 +48,7 @@
 .difference-list > div { transition: opacity .8s var(--ease-aram) var(--reveal-delay, 0ms), transform .8s var(--ease-aram) var(--reveal-delay, 0ms), background-color .3s ease; }
 .difference-list > div:hover { background: #f1ece3; }
 .vision-mark { display: inline-block; transition: transform 1s var(--ease-aram); }
-.vision-inner.visible .vision-mark { transform: rotate(45deg); }
+.vision-inner.visible .vision-mark { transform: rotate(-8deg); }
 @media (max-width: 900px) {
   .header nav { display: none; }
 }

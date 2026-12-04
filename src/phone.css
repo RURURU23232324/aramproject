@@ -5,8 +5,8 @@
 .phone-island{width:53px;height:15px;border-radius:20px;background:#151715;position:absolute;left:50%;top:4px;transform:translateX(-50%)}
 .app-head{display:flex;align-items:center;justify-content:space-between;flex:none;padding:3px 12px 13px;font-size:11px;font-weight:700}
 .app-head>div{display:flex;align-items:center;gap:6px;font-size:20px;letter-spacing:-.06em}
-.app-logo-fruit{position:relative;display:inline-block;width:18px;height:18px;border-radius:48% 48% 50% 50%;background:#c96342}
-.app-logo-fruit::before{content:'';position:absolute;width:9px;height:5px;top:-3px;left:9px;border-radius:100% 0 100% 0;background:#4d7250;transform:rotate(-12deg)}
+.app-logo-fruit{display:inline-block;width:21px;height:21px;background:url("/aram-logo.svg") center/contain no-repeat}
+
 .phone-content{overflow:hidden;flex:1;padding:11px 11px 0}
 .phone-date{color:#843d2c;font-size:11px;font-weight:800;letter-spacing:-.03em}
 .phone-greeting{font-size:22px;font-weight:800;letter-spacing:-.075em;margin:5px 0 11px;white-space:nowrap}
