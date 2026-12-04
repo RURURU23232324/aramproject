@@ -1,5 +1,9 @@
 /* A quiet visual rhythm: the content remains usable without animation. */
 :root { --ease-aram: cubic-bezier(.22, 1, .36, 1); }
+.ticker .ticker-track { display: flex; width: max-content; animation: ticker-loop 80s linear infinite; }
+.ticker .ticker-group { display: flex; justify-content: space-around; flex: 0 0 auto; min-width: 100vw; animation: none; }
+.ticker .ticker-unit { flex: 0 0 auto; animation: none; }
+@keyframes ticker-loop { to { transform: translateX(-50%); } }
 .header { position: relative; z-index: 5; }
 .logo-mark { display: inline-block; transition: transform .65s var(--ease-aram); }
 .logo:hover .logo-mark { transform: rotate(45deg); }
@@ -49,6 +53,7 @@
   .header nav { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
+  .ticker .ticker-track { animation: none !important; }
   .hero-image, .hero-label, .hero h1, .hero-inner > p, .hero-inner .button, .phone-scene .phone, .phone-scene .chat, .map-panel .target, .map-panel .central { animation: none !important; }
   .reveal { opacity: 1; transform: none; }
 }
