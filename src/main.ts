@@ -18,7 +18,7 @@ const tickerMessage = '안부를 묻고 <span>✳</span> 소식을 전하고 <sp
 const tickerGroup = `<div class="ticker-unit">${tickerMessage}</div>`.repeat(4);
 
 app.innerHTML = `
-<header class="header"><a class="logo" href="#top" aria-label="아람 홈"><span class="logo-mark">✳</span> 아람 <small>ARAM</small></a><nav aria-label="주요 메뉴"><a href="#story">우리가 보는 문제</a><a href="#region">아산에서 시작합니다</a><a href="#features">아람의 기능</a></nav><a href="#vision" class="header-cta">아람의 이야기 <span>↗</span></a></header>
+<header class="header"><a class="logo" href="#top" aria-label="아람 홈"><span class="logo-mark">✳</span> 아람 <small>ARAM</small></a><nav aria-label="주요 메뉴"><a href="#story">우리가 보는 문제</a><a href="#village">마을 준비표</a><a href="#map">아산 생활지도</a></nav><a href="#vision" class="header-cta">아람의 이야기 <span>↗</span></a></header>
 <main id="top">
 <section class="hero"><div class="hero-image" aria-hidden="true"></div><div class="hero-shade"></div><div class="hero-inner"><div class="hero-label"><span class="live-dot"></span> AI COMPANION FOR EVERYDAY LIFE</div><h1>멀리 있어도,<br><em>곁에 있는</em> 마음.</h1><p>필요한 소식부터 따뜻한 안부, 도움의 연결까지.<br>아람은 어르신의 일상에 한 걸음 더 가까이 갑니다.</p><a class="button button-dark" href="#story">아람을 소개합니다 <span>↘</span></a></div><div class="hero-bottom"><span>충남 아산에서 시작하는 더 가까운 돌봄</span><span>SCROLL TO EXPLORE <b>↓</b></span></div><div class="hero-stamp" aria-hidden="true">함께하는<br><strong>오늘</strong><i>✳</i></div></section>
 <div class="ticker" aria-hidden="true"><div class="ticker-track"><div class="ticker-group">${tickerGroup}</div><div class="ticker-group">${tickerGroup}</div></div></div>
