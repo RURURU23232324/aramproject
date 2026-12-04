@@ -1,0 +1,54 @@
+/* A quiet visual rhythm: the content remains usable without animation. */
+:root { --ease-aram: cubic-bezier(.22, 1, .36, 1); }
+.header { position: relative; z-index: 5; }
+.logo-mark { display: inline-block; transition: transform .65s var(--ease-aram); }
+.logo:hover .logo-mark { transform: rotate(45deg); }
+.header nav a { position: relative; padding: 8px 0; }
+.header nav a::after { content: ''; position: absolute; bottom: 0; left: 0; width: 100%; height: 1px; background: #bd6b5a; transform: scaleX(0); transform-origin: left; transition: transform .35s var(--ease-aram); }
+.header nav a:hover::after, .header nav a:focus-visible::after { transform: scaleX(1); }
+.header-cta, .button { transition: background-color .3s ease, color .3s ease, border-color .3s ease, transform .35s var(--ease-aram), box-shadow .35s ease; }
+.header-cta:hover { border-color: #6a5548; background: #f1e8dc; }
+.button:hover { box-shadow: 0 12px 24px #30292320; }
+.button span, .text-link span { display: inline-block; transition: transform .35s var(--ease-aram); }
+.button:hover span, .text-link:hover span { transform: translate(3px, 3px); }
+.hero-image { animation: hero-settle 1.6s var(--ease-aram) both; }
+.hero-label, .hero h1, .hero-inner > p, .hero-inner .button { animation: hero-enter .85s var(--ease-aram) both; }
+.hero h1 { animation-delay: .12s; }
+.hero-inner > p { animation-delay: .24s; }
+.hero-inner .button { animation-delay: .36s; }
+@keyframes hero-enter { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes hero-settle { from { transform: scale(1.045); } to { transform: scale(1); } }
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s var(--ease-aram) var(--reveal-delay, 0ms), transform .8s var(--ease-aram) var(--reveal-delay, 0ms); }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.pain-grid article { transition: background-color .35s ease; }
+.pain-grid article:hover { background: #f2ece2; }
+.pain-icon { transition: transform .45s var(--ease-aram), color .3s ease; }
+.pain-grid article:hover .pain-icon { transform: translateY(-4px) rotate(-8deg); color: #b85f50; }
+.feature-card { position: relative; overflow: hidden; transition: transform .45s var(--ease-aram), box-shadow .45s ease; }
+.feature-card.visible:hover { transform: translateY(-7px); box-shadow: 0 16px 32px #49362b14; }
+.feature-card::after { content: ''; position: absolute; right: -55px; top: -55px; width: 150px; height: 150px; border: 1px solid #6f554526; border-radius: 50%; box-shadow: 0 0 0 18px #fff2, 0 0 0 19px #6f55451a; transition: transform .7s var(--ease-aram); pointer-events: none; }
+.feature-card:hover::after { transform: scale(1.15); }
+.feature-icon { transition: background-color .35s ease, transform .45s var(--ease-aram); }
+.feature-card:hover .feature-icon { background: #ffffff55; transform: rotate(-7deg); }
+.map-panel { box-shadow: 0 18px 45px #1a201a1f; }
+.map-art .target, .map-art .central { transform-box: fill-box; transform-origin: center; }
+.map-panel.visible .target { animation: map-appear 1s var(--ease-aram) .2s both; }
+.map-panel.visible .central { animation: map-appear 1s var(--ease-aram) .4s both; }
+@keyframes map-appear { from { opacity: 0; transform: scale(.85); } to { opacity: 1; transform: scale(1); } }
+.facility-items a { transition: background-color .25s ease, color .25s ease; }
+.phone-scene.visible .phone { animation: phone-arrive 1s var(--ease-aram) both; }
+.phone-scene.visible .chat-one { animation: bubble-arrive .8s var(--ease-aram) .35s both; }
+.phone-scene.visible .chat-two { animation: bubble-arrive .8s var(--ease-aram) .6s both; }
+@keyframes phone-arrive { from { opacity: 0; transform: translateY(24px) rotate(2deg); } to { opacity: 1; transform: translateY(0) rotate(0); } }
+@keyframes bubble-arrive { from { opacity: 0; transform: translateY(12px) scale(.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
+.difference-list > div { transition: opacity .8s var(--ease-aram) var(--reveal-delay, 0ms), transform .8s var(--ease-aram) var(--reveal-delay, 0ms), background-color .3s ease; }
+.difference-list > div:hover { background: #f1ece3; }
+.vision-mark { display: inline-block; transition: transform 1s var(--ease-aram); }
+.vision-inner.visible .vision-mark { transform: rotate(45deg); }
+@media (max-width: 900px) {
+  .header nav { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-image, .hero-label, .hero h1, .hero-inner > p, .hero-inner .button, .phone-scene .phone, .phone-scene .chat, .map-panel .target, .map-panel .central { animation: none !important; }
+  .reveal { opacity: 1; transform: none; }
+}

@@ -1,4 +1,5 @@
 import './style.css';
+import './motion.css';
 
 const app = document.querySelector<HTMLDivElement>('#app');
 if (!app) throw new Error('App root not found');
@@ -25,5 +26,22 @@ app.innerHTML = `
 </main><footer><div><a class="logo" href="#top"><span class="logo-mark">✳</span> 아람 <small>ARAM</small></a><p>정보와 사람, 지역의 돌봄을 잇는 AI 생활 동반자</p><p>본 웹사이트는 서비스 기획을 소개합니다. 실제 제공 기능과 기관 협력은 확정되지 않았습니다.</p></div><div class="footer-links"><a href="https://www.asan.go.kr/stat/main/index.php?m_cd=23" target="_blank" rel="noopener">아산시 인구 통계 ↗</a><a href="https://www.asan.go.kr/mayor/news/view.php?a_no=10&amp;cate=news&amp;pds_no=2023032405260602245" target="_blank" rel="noopener">서남권 돌봄 자료 ↗</a><a href="https://www.data.go.kr/data/3078534/fileData.do" target="_blank" rel="noopener">아산시 약국 현황 ↗</a></div><small>© ARAM. Designed for a more connected everyday.</small></footer>`;
 
 document.querySelector('.regional-footnote')?.insertAdjacentHTML('beforebegin', `<div class="facility-list"><div class="facility-heading"><div><span>LOCAL RESOURCES</span><h3>아산의 생활 자원 살펴보기</h3></div><p>확인 가능한 시설의 예시입니다. 전체 분포나 실제 이동 가능 범위를 나타내지 않습니다.</p></div><div class="facility-items"><a href="https://www.asancm.co.kr/customer-guide/directions/" target="_blank" rel="noopener"><small>응급의료</small><b>아산충무병원 ↗</b><span>문화로 381 · 모종동</span></a><a href="https://www.asan.go.kr/health/coronaV/main/index.php?m_cd=1" target="_blank" rel="noopener"><small>약국</small><b>충무연세약국 ↗</b><span>문화로 379 · 모종동</span></a><a href="https://www.asan.go.kr/main/cms/?PageNo=8&amp;category=&amp;m_mode=view&amp;no=131&amp;pds_no=2020112414394350903&amp;sltOption=all&amp;tb_nm=city_news_notice&amp;txtKeyword=%EC%82%AC%ED%9A%8C%EC%A0%81" target="_blank" rel="noopener"><small>복지</small><b>아산시노인종합복지관 ↗</b><span>남산로 10</span></a><a href="https://www.asan.go.kr/sports/daekawn/?PageNo=1&amp;m_mode=view&amp;pds_no=2020092210352059362" target="_blank" rel="noopener"><small>평생학습·문화</small><b>아산시 평생학습관 ↗</b><span>남부로 92 · 용화동</span></a></div><p class="facility-caveat">시설 주소는 링크된 공개 자료 기준이며 운영 여부는 방문 전 확인이 필요합니다. 실측 좌표와 전체 시설 데이터를 확보하기 전까지 지도상 시설 집중 경계는 검증된 분석 결과가 아닙니다.</p></div>`);
-const observer = new IntersectionObserver(entries => entries.forEach(entry => {if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}}), {threshold:.08});
-document.querySelectorAll('.pain-grid article,.feature-card,.fact,.difference-list > div,.intro-grid,.features-head').forEach(el=>{el.classList.add('reveal');observer.observe(el)});
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+if ('IntersectionObserver' in window && !reducedMotion.matches) {
+  const observer = new IntersectionObserver(entries => entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  }), {threshold: 0.08, rootMargin: '0px 0px -24px 0px'});
+  document.querySelectorAll<HTMLElement>('.pain-grid article,.feature-card,.fact,.difference-list > div,.intro-grid,.features-head,.region-head,.map-panel,.facility-list,.journey-copy,.difference-head,.vision-inner').forEach(el => {
+    const siblings = el.parentElement?.children;
+    const index = siblings ? Array.from(siblings).indexOf(el) : 0;
+    el.style.setProperty('--reveal-delay', `${Math.min(index, 3) * 90}ms`);
+    el.classList.add('reveal');
+    observer.observe(el);
+  });
+  const phoneScene = document.querySelector('.phone-scene');
+  if (phoneScene) observer.observe(phoneScene);
+}
+document.querySelector('.header')?.classList.add('ready');
