@@ -1,0 +1,7 @@
+.ssh/
+aram-site.tar
+aram-design-site/
+node_modules/
+dist/
+.env*
+.vercel/
