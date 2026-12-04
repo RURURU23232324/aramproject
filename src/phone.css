@@ -1,0 +1,30 @@
+/* Illustration of the proposed senior-friendly app home screen. */
+.phone-scene .chat{display:none}
+.phone.phone-home{height:560px;min-height:0;padding:0;overflow:hidden;background:#faf7f1;color:#291c15;display:flex;flex-direction:column}
+.phone-status{height:30px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 17px;font-size:10px;color:#111}
+.phone-island{width:53px;height:15px;border-radius:20px;background:#151715;position:absolute;left:50%;top:4px;transform:translateX(-50%)}
+.app-head{display:flex;align-items:center;justify-content:space-between;flex:none;padding:3px 12px 13px;font-size:11px;font-weight:700}
+.app-head>div{display:flex;align-items:center;gap:6px;font-size:20px;letter-spacing:-.06em}
+.app-logo-fruit{position:relative;display:inline-block;width:18px;height:18px;border-radius:48% 48% 50% 50%;background:#c96342}
+.app-logo-fruit::before{content:'';position:absolute;width:9px;height:5px;top:-3px;left:9px;border-radius:100% 0 100% 0;background:#4d7250;transform:rotate(-12deg)}
+.phone-content{overflow:hidden;flex:1;padding:11px 11px 0}
+.phone-date{color:#843d2c;font-size:11px;font-weight:800;letter-spacing:-.03em}
+.phone-greeting{font-size:22px;font-weight:800;letter-spacing:-.075em;margin:5px 0 11px;white-space:nowrap}
+.app-hero{height:152px;position:relative;overflow:hidden;border:1px solid #e9ad88;border-radius:18px;background:#fcd9b7}
+.app-hero::after{content:'';position:absolute;right:-65px;top:7px;width:190px;height:170px;border:1px solid #e9a982;border-radius:50%;box-shadow:0 0 0 13px #f8c8a6,0 0 0 14px #e8ab89}
+.app-hero-copy{position:relative;z-index:2;padding:15px 0 0 15px;display:flex;align-items:flex-start;flex-direction:column}
+.app-hero-copy small{font-size:11px;color:#8c4130;font-weight:800}
+.app-hero-copy strong{font-size:23px;line-height:1.06;letter-spacing:-.075em;margin-top:4px}
+.app-talk{background:#813c2c;color:#fff;border-radius:10px;padding:9px 12px;font-size:11px;font-weight:800;margin-top:12px;white-space:nowrap}
+.app-talk span{font-size:13px;margin-right:5px}
+.app-fruit{position:absolute;z-index:1;right:19px;bottom:22px;width:78px;height:69px;border-radius:50% 50% 48% 48%;background:radial-gradient(circle at 33% 24%,#ffa674 0%,#f78a64 48%,#df7054 100%);box-shadow:0 9px 12px #b8785533}
+.fruit-leaf{position:absolute;width:40px;height:16px;right:4px;top:-10px;border-radius:100% 0 100% 0;background:#60845a;transform:rotate(-8deg)}
+.fruit-eye{position:absolute;top:32px;width:4px;height:5px;border-radius:50%;background:#623629}.eye-left{left:27px}.eye-right{left:41px}
+.fruit-smile{position:absolute;top:40px;left:32px;width:11px;height:5px;border-bottom:1.5px solid #623629;border-radius:0 0 50% 50%}
+.today-title{font-size:17px;font-weight:800;letter-spacing:-.06em;margin:13px 0 8px}
+.today-card{border:1px solid #e1d6ca;border-radius:13px;background:#fffdf9;padding:0 10px}
+.today-row{display:flex;align-items:center;gap:9px;padding:10px 0}.today-row+.today-row{border-top:1px solid #e5dacf}
+.today-icon{width:32px;height:32px;display:grid;place-items:center;border-radius:10px;font-size:18px;color:#914b34;background:#f5e3d1}.weather-icon{color:#4b775d;background:#e4ebdf}
+.today-row div{display:flex;flex-direction:column;gap:2px}.today-row small{font-size:10px;color:#8b796d}.today-row strong{font-size:13px;letter-spacing:-.04em}
+.app-nav{height:54px;flex:none;background:#fffdf8;border-top:1px solid #dfd5cb;display:grid;grid-template-columns:repeat(4,1fr);padding:3px 2px 2px;text-align:center}
+.app-nav span{display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#65594e;line-height:1.2}.app-nav i{font-size:19px;font-style:normal;line-height:1}.app-nav .selected{border-radius:9px;background:#f7e4d8;color:#843c28}
